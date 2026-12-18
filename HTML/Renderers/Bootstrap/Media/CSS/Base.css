@@ -555,3 +555,17 @@ ol.nf_ol_simple {
 	list-style: decimal !important;
 	list-style-position: inside !important;
 }
+
+/* popover */
+.nf_popover_wide {
+	max-width: 1000px !important;
+}
+.nf_popover_table_menu {
+	overflow: visible;
+}
+.nf_popover_table_menu td {
+	padding: 5px;
+}
+.nf_popover_table_menu_separator {
+	border-right: 1px solid grey;
+}

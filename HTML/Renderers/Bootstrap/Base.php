@@ -857,6 +857,7 @@ TTT;
         }
         $hidden_div = \HTML::div(['id' => $options['id'] . '_hidden', 'value' => $options['content'], 'style' => 'display: none;']);
         $content = json_encode(['content' => $options['content']]);
+        $class = $options['class'] ?? '';
         $js = <<<TTT
 			$('#{$options['id']}').popover({
 				trigger : 'click',
@@ -866,7 +867,7 @@ TTT;
 				content: function () {
 					return $('#{$options['id']}_hidden').html();
 				},
-				template: '<div class="popover" role="tooltip"><div class="arrow"></div><h3 class="popover-header"></h3><div class="popover-body"></div></div>'
+				template: '<div class="popover $class" role="tooltip"><div class="arrow"></div><h3 class="popover-header"></h3><div class="popover-body"></div></div>'
 			});
 TTT;
         if (empty($options['return_js'])) {

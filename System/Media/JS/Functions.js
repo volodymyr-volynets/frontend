@@ -393,3 +393,18 @@ function evaluate(code) {
 	}
 	return scope.eval ? scope.eval(code) : eval(code);
 }
+
+async function RequestAPIPost(url, params) {
+    const token = localStorage.getItem('__bearer_token');
+    const result = await fetch(url, {
+        method: 'POST',
+        headers: {
+            'Content-type': 'application/json',
+            'Authorization': 'Bearer ' + token,
+        },
+        body: JSON.stringify(params)
+    })
+        .then(response => response.json())
+        .catch(error => console.error(error));
+    return result;
+}

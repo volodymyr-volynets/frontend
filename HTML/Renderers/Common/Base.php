@@ -34,9 +34,8 @@ class Base implements Interface2\Base
         self::$is_email = $status;
         // load dom
         if (self::$is_email) {
-            Ob::start();
-            require(\Application::get(['application', 'path_full']) . 'Layout/' . \Application::get('application.layout.email') . '.html');
-            \Numbers\Frontend\HTML\Renderers\DOMParser\Base::load('email', Ob::clean());
+            $template = Ob::require(\Layout::getEmailPathSettings());
+            \Numbers\Frontend\HTML\Renderers\DOMParser\Base::load('email', $template);
         }
     }
 
@@ -1107,6 +1106,14 @@ class Base implements Interface2\Base
     {
         $options['tag'] = 'iframe';
         return \HTML::tag($options);
+    }
+
+    /**
+     * @see \HTML::meta()
+     */
+    public static function meta(array $options = []): string
+    {
+        return '<meta ' . self::generateAttributes($options, 'meta') . '>';
     }
 
     /**
