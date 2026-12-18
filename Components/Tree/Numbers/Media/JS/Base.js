@@ -1,7 +1,7 @@
 /**
  * @var object
  */
-const numbers_tree_search_for_text_searches = {};
+var numbers_tree_search_for_text_searches = {};
 
 /**
  * Search for text
